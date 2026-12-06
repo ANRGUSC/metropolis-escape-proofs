@@ -91,7 +91,7 @@ def claim_url(label):
 def masthead(project, first):
     claim = claim_url(first)
     graph = "proofs/index.html#/graph/" + quote(first, safe="")
-    return (f'<header class="mast"><a class="wordmark" href="index.html">Proof Atlas<span>.</span></a>'
+    return (f'<header class="mast"><a class="wordmark" href="index.html">Proof Rosetta<span>.</span></a>'
             f'<nav aria-label="Project"><a data-nav="home" href="index.html">Overview</a>'
             f'<a data-nav="reader" href="{claim}">Claim reader</a><a data-nav="graph" id="graph-nav" href="{graph}">Dependency graph</a>'
             '<a data-nav="progress" href="progress.html">Dashboard</a></nav>'
@@ -134,7 +134,7 @@ def featured_result(root, output, folio, entries):
 
 def page(title, mast, body, watch=""):
     return (f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" '
-            f'content="width=device-width,initial-scale=1"><title>{esc(title)} | Proof Atlas</title>'
+            f'content="width=device-width,initial-scale=1"><title>{esc(title)} | Proof Rosetta</title>'
             '<link rel="stylesheet" href="style.css"><body class="dashboard">'
             + mast + '<main>' + body + '</main>' + watch + '</body></html>').encode()
 
@@ -384,4 +384,4 @@ if __name__ == "__main__":
     try:
         build(args.project.resolve(), ci_receipt=args.ci_receipt, commit=args.commit, artifact_id=args.artifact_id)
     except (ValueError, KeyError, OSError) as exc:
-        sys.exit(f"Proof Atlas: {exc}")
+        sys.exit(f"Proof Rosetta: {exc}")
